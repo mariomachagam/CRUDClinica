@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Procedimientos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007acc;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .add-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #0099e6;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #007bb8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th {
+            background: #e1f0ff;
+            color: #004d73;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #d6e7f5;
+        }
+
+        tr:hover {
+            background: #f7fbff;
+        }
+
+        .action-links a {
+            color: #007acc;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .action-links a:hover {
+            text-decoration: underline;
+        }
+
+        .delete-link {
+            color: #d9534f !important;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Listado de Procedimientos</h1>
+
+    <a class="add-btn" th:href="@{/procedimientos/nueva}">+ Añadir procedimiento</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>idPaciente</th>
+        </tr>
+
+        <tr th:each="v : ${lista}">
+            <td th:text="${v.idproc}"></td>
+            <td th:text="${v.nombreprocedimiento}"></td>
+            <td th:text="${v.pacientes.nombre}"></td>
+
+            <td>
+                <a th:href="@{/procedimientos/editar/{id}(id=${v.idproc})}">
+                    Editar
+                </a>
+
+                <a th:href="@{/procedimientos/eliminar/{id}(id=${v.idproc})}"
+                   onclick="return confirm('¿Eliminar procedimiento?');">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <a th:href="@{/}" class="btn-back">Volver al menú principal</a>
+
+</div>
+
+</body>
+</html>

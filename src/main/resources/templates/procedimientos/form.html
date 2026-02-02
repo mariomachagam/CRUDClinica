@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Procedimiento</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 th:text="${procedimiento.idproc == null}
+        ? 'Nuevo Procedimiento'
+        : 'Editar Procedimiento'">
+    </h1>
+
+    <form th:action="@{/procedimientos/guardar}"
+          th:object="${procedimiento}"
+          method="post">
+
+        <input type="hidden" th:field="*{idproc}" />
+
+        <label>Paciente:</label>
+        <select name="idpaciente" required>
+            <option value="">-- Selecciona paciente --</option>
+            <option th:each="p : ${pacientes}"
+                    th:value="${p.idpaciente}"
+                    th:text="${p.nombre}"
+                    th:selected="${procedimiento.pacientes != null
+                                   && procedimiento.pacientes.idpaciente == p.idpaciente}">
+            </option>
+        </select>
+
+        <label>Nombre del procedimiento:</label>
+        <input th:field="*{nombreprocedimiento}" required />
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a th:href="@{/procedimientos}">Volver al listado</a>
+
+</div>
+
+</body>
+</html>

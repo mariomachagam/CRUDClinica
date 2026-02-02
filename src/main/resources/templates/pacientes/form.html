@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Paciente</title>
+
+    ```
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007acc;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #004d73;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px 0;
+            border: 1px solid #bcd7e6;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0099e6;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+<div class="container">
+
+    ```
+    <h1 th:text="${paciente.idpaciente == 0} ? 'Nuevo Paciente' : 'Editar Paciente'"></h1>
+
+    <form th:action="@{/pacientes/guardar}" th:object="${paciente}" method="post">
+
+        <!-- ID oculto -->
+        <input type="hidden" th:field="*{idpaciente}"/>
+
+        <label>Tratamiento:</label>
+        <select th:field="*{tratamiento}">
+            <option value="" disabled selected>-- Selecciona tratamiento --</option>
+            <option th:each="t : ${T(com.mario.pacientes.model.Tratamiento).values()}"
+                    th:value="${t}"
+                    th:text="${t}">
+            </option>
+        </select>
+
+        <label>Número Historial:</label>
+        <input type="number" th:field="*{num_historial}" required/>
+
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}" required/>
+
+        <label>Apellidos:</label>
+        <input type="text" th:field="*{apellidos}"/>
+
+        <label>DNI:</label>
+        <input type="text" th:field="*{dni}"/>
+
+        <button type="submit">Guardar</button>
+    </form>
+    <a th:href="@{/}" class="btn-back">Volver al menú principal</a>
+    ```
+
+</div>
+
+</body>
+</html>
+
